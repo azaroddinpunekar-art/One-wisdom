@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.example.BuildConfig
+import com.example.ensureFirebaseInitialized
 import com.google.firebase.FirebaseApp
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
@@ -17,18 +18,21 @@ private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_S
 private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 
 fun configureAppCheck(context: Context, intent: Intent?) {
+  val appContext = context.applicationContext ?: context
   try {
-    if (FirebaseApp.getApps(context).isEmpty()) {
-      FirebaseApp.initializeApp(context)
+    val firebaseApp = ensureFirebaseInitialized(appContext)
+    if (firebaseApp == null || FirebaseApp.getApps(appContext).isEmpty()) {
+      Log.e(TAG, "Skipping App Check setup because default FirebaseApp is not initialized.")
+      return
     }
 
     if (BuildConfig.DEBUG) {
       val debugToken = intent?.getStringExtra(DEBUG_TOKEN_EXTRA)
 
       if (!debugToken.isNullOrEmpty()) {
-        val persistenceKey = FirebaseApp.getInstance().persistenceKey
+        val persistenceKey = firebaseApp.persistenceKey
         val prefs =
-          context.getSharedPreferences(
+          appContext.getSharedPreferences(
             "$DEBUG_STORE_PREFIX$persistenceKey",
             Context.MODE_PRIVATE,
           )
@@ -44,9 +48,13 @@ fun configureAppCheck(context: Context, intent: Intent?) {
       Log.d(TAG, "DebugAppCheckProviderFactory installed.")
     } else {
       val resId =
-        context.resources.getIdentifier(RECAPTCHA_SITE_KEY_RES, "string", context.packageName)
+        appContext.resources.getIdentifier(
+          RECAPTCHA_SITE_KEY_RES,
+          "string",
+          appContext.packageName,
+        )
       if (resId != 0) {
-        val siteKey = context.getString(resId)
+        val siteKey = appContext.getString(resId)
         if (siteKey.isNotBlank()) {
           FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
             RecaptchaAppCheckProviderFactory.getInstance(siteKey)

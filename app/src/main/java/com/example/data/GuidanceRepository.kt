@@ -1,6 +1,8 @@
 package com.example.data
 
+import android.content.Context
 import android.util.Log
+import com.example.ensureFirebaseInitialized
 import com.example.model.GuidanceSolution
 import com.example.model.LifeTopic
 import com.example.model.ScriptureSource
@@ -28,7 +30,7 @@ interface GuidanceRepository {
  * Live Gemini implementation powered by Firebase AI Logic (`gemini-3.8-flash`)
  * using structured JSON output (`responseSchema`).
  */
-class FirebaseAiGuidanceRepository : GuidanceRepository {
+class FirebaseAiGuidanceRepository(private val appContext: Context? = null) : GuidanceRepository {
 
   private val guidanceSchema =
     Schema.obj(
@@ -123,6 +125,7 @@ class FirebaseAiGuidanceRepository : GuidanceRepository {
     )
 
   private val model by lazy {
+    appContext?.let { ensureFirebaseInitialized(it) }
     Firebase.ai.generativeModel(
       modelName = "gemini-3.8-flash",
       generationConfig =
@@ -146,6 +149,7 @@ class FirebaseAiGuidanceRepository : GuidanceRepository {
   }
 
   override suspend fun generateDailyGuidance(question: String): GuidanceSolution {
+    appContext?.let { ensureFirebaseInitialized(it) }
     val cleanQuestion = question.trim()
     val prompt =
       """

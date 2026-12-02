@@ -32,7 +32,8 @@ sealed interface GuidanceUiState {
 
 class SacredWisdomViewModel(application: Application) : AndroidViewModel(application) {
 
-  private val guidanceRepository: GuidanceRepository = FirebaseAiGuidanceRepository()
+  private val guidanceRepository: GuidanceRepository =
+    FirebaseAiGuidanceRepository(application.applicationContext)
   private val prefsRepository = UserPreferencesRepository(application.applicationContext)
 
   val language: StateFlow<AppLanguage> =
