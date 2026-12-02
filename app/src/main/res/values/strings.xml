@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Sacred Wisdom</string>
+    <string name="nav_guidance">Guidance</string>
+    <string name="nav_scriptures">Scriptures</string>
+    <string name="nav_similarities">Similarities</string>
+    <string name="nav_saved">Saved</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="ai_notice_banner">Sample offline guidance mode: Live AI answers for custom questions require Firebase.</string>
+    <string name="share_verse">Share</string>
+    <string name="bookmark_verse">Save</string>
+    <string name="unbookmark_verse">Remove bookmark</string>
+</resources>

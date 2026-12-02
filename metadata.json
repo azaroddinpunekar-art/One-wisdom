@@ -1,0 +1,6 @@
+{
+  "name": "Sacred Wisdom",
+  "description": "Daily-life spiritual guidance from the Quran and Bhagavad Gita in English and Hindi with original Arabic/Sanskrit script, transliteration, translations, and shared humanitarian values.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
